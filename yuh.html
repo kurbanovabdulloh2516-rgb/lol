@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Dream Osh — Учебный центр</title>
+<meta name="description" content="American Dream Osh — языковые курсы, подготовка к ОРТ и IT-обучение в Оше. Английский, корейский, арабский, Backend, Frontend, UX/UI и др.">
+<meta name="theme-color" content="#0b63d4">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0b63d4;
+  --green:#1fb66d;
+  --bg:#f6fbff;
+  --card:#ffffff;
+  --muted:#55606b;
+  --radius:14px;
+  --container:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0f1724;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--container);margin:0 auto;padding:24px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;position:sticky;top:0;background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);z-index:40}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:white;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--green));box-shadow:0 8px 30px rgba(11,99,212,0.12)}
+.brand .title{font-weight:800}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.btn-cta{background:linear-gradient(90deg,var(--green),var(--blue));color:white;padding:10px 14px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+.btn-outline{border:1px solid var(--blue);color:var(--blue);padding:10px 14px;border-radius:12px;background:white;cursor:pointer}
+
+/* mobile menu */
+.hamburger{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,0.06);background:white;cursor:pointer}
+.mobile-nav{display:none;position:fixed;inset:68px 18px auto 18px;background:linear-gradient(180deg,rgba(255,255,255,0.96),#fff);padding:14px;border-radius:12px;box-shadow:0 10px 40px rgba(15,23,42,0.08)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+.hero .card{background:var(--card);border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(16,24,40,0.06)}
+.eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--blue));color:white;font-weight:700;font-size:13px}
+h1{font-size:36px;margin:14px 0 10px;line-height:1.02}
+p.lead{color:var(--muted);margin:0 0 18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* program tiles */
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.prog{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:12px;border:1px solid rgba(15,23,42,0.04);}
+.prog h4{margin:6px 0}
+.prog p{color:var(--muted);font-size:14px;margin:0}
+
+/* services */
+section.services{padding:18px 0}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 28px rgba(11,99,212,0.04);border-left:6px solid var(--blue)}
+.service-card.lang{border-left-color:var(--green)}
+
+/* about */
+.about{display:flex;gap:20px;align-items:center;padding:18px 0}
+.about .text{flex:1}
+.about .why{width:320px;background:linear-gradient(180deg,#fff,#fbfdff);padding:18px;border-radius:12px;border:1px solid rgba(15,23,42,0.04)}
+
+/* contact */
+.contact{padding:18px;background:linear-gradient(180deg,rgba(31,182,109,0.04),rgba(11,99,212,0.02));border-radius:12px}
+form{display:grid;gap:10px}
+.form-row{display:flex;gap:10px}
+input,textarea,select{padding:10px;border-radius:10px;border:1px solid #e6eef9;background:white}
+textarea{min-height:100px}
+
+/* footer */
+footer{margin-top:28px;padding:20px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .about{flex-direction:column}
+  .programs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  nav{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:none}
+  .programs{grid-template-columns:1fr}
+  .hero{gap:18px}
+  .logo{width:48px;height:48px}
+}
+
+.reveal{opacity:0;transform:translateY(12px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.muted{color:var(--muted)}
+.caps{letter-spacing:1px;font-weight:700;font-size:13px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo"><img src="cb4543e1-edd9-4341-a2f2-2bca5ef5ff19.png" alt="American Dream"></div>
+    <div>
+      <div class="title">American Dream Osh</div>
+      <div class="muted" style="font-size:13px">Учебный центр — языки и IT</div>
+    </div>
+  </div>
+  <nav aria-label="Главное меню">
+    <a href="#programs">Программы</a>
+    <a href="#about">О нас</a>
+    <a href="#contact">Контакты</a>
+    <button class="btn-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Записаться</button>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Открыть меню">☰</button>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#programs" onclick="toggleMobileNav()">Программы</a><br/>
+    <a href="#about" onclick="toggleMobileNav()">О нас</a><br/>
+    <a href="#contact" onclick="toggleMobileNav()">Контакты</a><br/>
+    <button class="btn-cta" style="width:100%;margin-top:8px" onclick="toggleMobileNav();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Записаться</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="card hero-card reveal">
+    <span class="eyebrow">Обучение • Карьера • Успех</span>
+    <h1 id="hero-title">American Dream Osh — учись языкам и IT, строй будущее</h1>
+    <p class="lead">Курсы английского, подготовка к ОРТ, корейский, арабский и IT-программы: Backend, Frontend, UX/UI.</p>
+    <div class="programs" id="programs">
+      <div class="prog"><h4>Английский</h4><p class="muted">Общий, разговорный, бизнес</p></div>
+      <div class="prog"><h4>Подготовка к ОРТ</h4><p class="muted">Интенсивы, тесты, практика</p></div>
+      <div class="prog"><h4>Корейский и арабский</h4><p class="muted">От начального до продвинутого</p></div>
+    </div>
+    <div class="actions">
+      <button class="btn-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Записаться на курс</button>
+      <button class="btn-outline" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Все программы</button>
+    </div>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="serv-title">
+<h2 id="serv-title" class="center">Программы обучения</h2>
+<p class="center muted">Короткие курсы и долгосрочные траектории — выбирайте формат, который подходит вам.</p>
+<div class="services-grid">
+  <div class="service-card lang"><h3>Языковые курсы</h3><p class="muted">Английский, корейский, арабский — группы по уровням и индивидуальные занятия.</p></div>
+  <div class="service-card"><h3>Подготовка к ОРТ</h3><p class="muted">Интенсивы, тренировки по формату теста, экзаменационные стратегии.</p></div>
+  <div class="service-card"><h3>Frontend</h3><p class="muted">HTML, CSS, JavaScript, React — практические проекты и портфолио.</p></div>
+  <div class="service-card"><h3>Backend</h3><p class="muted">Node.js, Python, базы данных и разработка API для реальных приложений.</p></div>
+  <div class="service-card"><h3>UX/UI</h3><p class="muted">Исследования, прототипы, Figma и дизайн-системы.</p></div>
+  <div class="service-card"><h3>Карьера & стажировки</h3><p class="muted">Помощь с резюме, портфолио и связью с работодателями.</p></div>
+</div>
+</section>
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="text reveal">
+    <h2 id="about-title">О центре American Dream Osh</h2>
+    <p class="muted">Образовательный центр в Оше: языки и востребованные IT-навыки. Миссия — знания и практика с реальными результатами.</p>
+    <h3>Почему выбирают нас</h3>
+    <ul style="color:var(--muted)">
+      <li>Практические курсы с реальными задачами</li>
+      <li>Опытные преподаватели и менторы</li>
+      <li>Гибкие форматы: онлайн и офлайн</li>
+    </ul>
+  </div>
+  <aside class="why reveal">
+    <div style="padding:14px">
+      <h4>Наши преимущества</h4>
+      <ul style="color:var(--muted)">
+        <li>Группы до 12 человек</li>
+        <li>Проекты в портфолио у каждого студента</li>
+        <li>Сертификаты по окончании</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="center">Контакты и запись</h2>
+  <p class="center muted">Заполните форму — мы свяжемся для бесплатной консультации.</p>
+  <div style="display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:12px">
+    <div>
+      <form onsubmit="handleContact(event)">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Имя" required>
+          <input type="tel" id="phone" placeholder="Телефон" required>
+        </div>
+        <input type="email" id="email" placeholder="Email (опционально)">
+        <select id="course">
+          <option value="">Выберите программу</option>
+          <option>Английский</option>
+          <option>Подготовка к ОРТ</option>
+          <option>Корейский</option>
+          <option>Арабский</option>
+          <option>Frontend</option>
+          <option>Backend</option>
+          <option>UX/UI</option>
+        </select>
+        <textarea id="msg" placeholder="Кратко опишите цель обучения"></textarea>
+        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn-cta" type="submit">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="padding:12px;background:var(--card);border-radius:12px;border:1px solid rgba(15,23,42,0.04)">
+        <strong>Адрес:</strong> г. Ош, ул. Атабаева 21
+        <div class="muted" style="margin-top:6px">Режим работы: Пн–Сб 09:00–20:00</div>
+      </div>
+      <div style="height:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(15,23,42,0.06)">
+        <iframe title="Карта офиса" width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps?q=Osh,+Kyrgyzstan&output=embed" allowfullscreen aria-hidden="false"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+<div>© <strong>American Dream Osh</strong> — Все права защищены</div>
+<div style="display:flex;gap:12px;align-items:center"><div class="muted">Наш Inst.@American dream osh</div><div class="muted">+996 551555504</div></div>
+</footer>
+</div>
+
+<script>
+// Мобильное меню
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+function toggleMobileNav(){
+  const shown = mobileNav.getAttribute('aria-hidden') === 'false';
+  mobileNav.setAttribute('aria-hidden', String(!shown));
+  mobileNav.style.display = shown ? 'none' : 'block';
+}
+hamburger && hamburger.addEventListener('click', toggleMobileNav);
+
+// Reveal анимация
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      observer.unobserve(e.target);
+    }
+  })
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Форма: WhatsApp
+function handleContact(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const course = document.getElementById('course').value;
+  const msg = document.getElementById('msg').value.trim();
+
+  if(!name || !phone){
+    alert('Пожалуйста, укажите имя и телефон.');
+    return;
+  }
+
+  let text = `Новая заявка с сайта American Dream Osh:\n`;
+  text += `Имя: ${name}\nТелефон: ${phone}\n`;
+  if(email) text += `Email: ${email}\n`;
+  if(course) text += `Программа: ${course}\n`;
+  if(msg) text += `Сообщение: ${msg}`;
+
+  const encodedText = encodeURIComponent(text);
+  const waLink = `https://wa.me/996551037111?text=${encodedText}`;
+  window.open(waLink, '_blank');
+  e.target.reset && e.target.reset();
+}
+</script>
+</body>
+</html>
